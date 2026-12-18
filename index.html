@@ -182,8 +182,8 @@
 <div id="modal">
   <div class="vbox">
     <button id="closeBtn" aria-label="Close">&times;</button>
-    <!-- Put the video file at assets/wish.mp4 -->
-    <video id="wishVideo" controls playsinline preload="none" src="assets/wish.mp4"></video>
+    <!-- Videos are listed in PLAYLIST in the script (assets/wish.mp4, assets/wish2.mp4) -->
+    <video id="wishVideo" controls playsinline preload="none"></video>
     <div id="vmsg">The birthday video is coming soon</div>
   </div>
 </div>
@@ -375,10 +375,21 @@ mute.onclick=()=>{song.muted=!song.muted;mute.classList.toggle('muted',song.mute
 
 /* ================= WISH VIDEO ================= */
 const modal=document.getElementById('modal'),vid=document.getElementById('wishVideo'),vmsg=document.getElementById('vmsg');
-vid.addEventListener('error',()=>{vid.style.display='none';vmsg.style.display='block'});
+const PLAYLIST=['assets/wish.mp4','assets/wish2.mp4'];   // played one after another, then the end card
+let vi=0,failed=0;
+function playIndex(i){
+  vi=i;vid.style.display='';vmsg.style.display='none';
+  vid.src=PLAYLIST[i];vid.currentTime=0;
+  const p=vid.play();if(p&&p.catch)p.catch(()=>{});
+}
+vid.addEventListener('error',()=>{
+  failed++;
+  if(vi<PLAYLIST.length-1)playIndex(vi+1);
+  else if(failed>=PLAYLIST.length){vid.style.display='none';vmsg.style.display='block'}
+  else vid.dispatchEvent(new Event('ended'));
+});
 document.getElementById('wishBtn').onclick=()=>{
-  modal.classList.add('on');song.pause();
-  vid.currentTime=0;const p=vid.play();if(p&&p.catch)p.catch(()=>{});
+  modal.classList.add('on');song.pause();failed=0;playIndex(0);
 };
 function closeModal(){resetEnd();modal.classList.remove('on');vid.pause();song.play().catch(()=>{})}
 
@@ -386,6 +397,7 @@ function closeModal(){resetEnd();modal.classList.remove('on');vid.pause();song.p
 const endcard=document.getElementById('endcard');let ecT=[];
 function resetEnd(){ecT.forEach(clearTimeout);ecT=[];endcard.classList.remove('show','run','fade')}
 vid.addEventListener('ended',async()=>{
+  if(vi<PLAYLIST.length-1){playIndex(vi+1);return}
   if(document.fullscreenElement){try{await document.exitFullscreen()}catch(e){}}
   resetEnd();endcard.classList.add('show');void endcard.offsetWidth;endcard.classList.add('run');
   ecT.push(setTimeout(()=>endcard.classList.add('fade'),6800));
