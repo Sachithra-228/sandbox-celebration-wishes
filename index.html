@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday Shalomi &amp; Arundathi</title>
+<title>Happy Birthday Shalomi &amp; Arundathie</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
 
   /* loading screen */
   #loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
-    background:radial-gradient(circle at 50% 40%,#2e2606,#050505);transition:opacity 1.4s ease,visibility 1.4s;padding:20px;text-align:center}
+    background:radial-gradient(circle at 50% 40%,#2e2606,#050505);transition:opacity .9s ease,visibility .9s;padding:20px;text-align:center}
   #loader.gone{opacity:0;visibility:hidden}
   #loader h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(44px,9vw,92px);line-height:1.15;
     background:linear-gradient(90deg,#fff3b0,#ffd21f,#fff,#ffd21f,#fff3b0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -34,26 +34,26 @@
   .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--gold),#fff);transition:width .5s ease}
   @keyframes shimmer{to{background-position:300% 0}}
 
-  .hero{position:relative;z-index:2;min-height:100vh;padding:28px 16px 40px;display:flex;flex-direction:column;align-items:center}
-  .title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(46px,9vw,104px);line-height:1.1;text-align:center;
+  .hero{position:relative;z-index:2;min-height:100vh;padding:18px 16px 24px;display:flex;flex-direction:column;align-items:center}
+  .title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(40px,min(8vw,11vh),96px);line-height:1.05;text-align:center;
     background:linear-gradient(90deg,#fff3b0,#ffd21f,#ffffff,#fff3b0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
     opacity:0;filter:drop-shadow(0 0 18px rgba(255,210,31,.5))}
   .started .title{animation:fadeLoop 6s ease-in-out infinite, shimmer 8s linear infinite}
   @keyframes fadeLoop{0%{opacity:0;transform:translateY(14px) scale(.96)}25%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px) scale(1.03)}}
   .sub{margin-top:4px;font-weight:300;letter-spacing:.35em;text-transform:uppercase;font-size:12px;opacity:.75;text-align:center}
 
-  .cakes{width:100%;max-width:1060px;margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cakes{width:100%;max-width:1060px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media(max-width:760px){.cakes{grid-template-columns:1fr}}
   .card{display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(60px)}
   .started .card{animation:up 1.6s cubic-bezier(.2,.8,.2,1) forwards}
-  .started .card:nth-child(1){animation-delay:.9s}
-  .started .card:nth-child(2){animation-delay:1.8s}
+  .started .card:nth-child(1){animation-delay:.3s}
+  .started .card:nth-child(2){animation-delay:.8s}
   @keyframes up{to{opacity:1;transform:none}}
-  .portrait{width:104px;height:104px;border-radius:50%;padding:4px;background:conic-gradient(var(--gold),#fff,var(--amber),var(--gold));box-shadow:0 0 28px rgba(255,210,31,.45)}
+  .portrait{width:clamp(64px,10vh,90px);height:clamp(64px,10vh,90px);border-radius:50%;padding:4px;background:conic-gradient(var(--gold),#fff,var(--amber),var(--gold));box-shadow:0 0 28px rgba(255,210,31,.45)}
   .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%;border:3px solid #0a0a0a}
-  .who{margin-top:8px;font-family:'Great Vibes',cursive;font-size:40px;color:var(--gold)}
+  .who{margin-top:4px;font-family:'Great Vibes',cursive;font-size:clamp(28px,4.4vh,38px);line-height:1.1;color:var(--gold)}
   .age{font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
-  canvas.cake{width:100%;max-width:470px;aspect-ratio:1/1;cursor:grab;touch-action:pan-y;display:block}
+  canvas.cake{width:min(100%,470px,calc(100vh - 330px));min-width:230px;aspect-ratio:1/1;margin-top:-6px;cursor:grab;touch-action:pan-y;display:block}
   canvas.cake:active{cursor:grabbing}
 
   .wishsec{position:relative;z-index:2;min-height:100vh;padding:90px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center}
@@ -152,7 +152,7 @@
 
 <section class="hero">
   <h1 class="title">Happy Birthday</h1>
-  <div class="sub">Shalomi &nbsp;&bull;&nbsp; Arundathi</div>
+  <div class="sub">Shalomi &nbsp;&bull;&nbsp; Arundathie</div>
 
   <div class="cakes">
     <div class="card">
@@ -162,8 +162,8 @@
       <canvas class="cake" id="cake0"></canvas>
     </div>
     <div class="card">
-      <div class="portrait"><img src="assets/arundathi-1.png" alt="Arundathi"></div>
-      <div class="who">Arundathi</div>
+      <div class="portrait"><img src="assets/arundathi-1.png" alt="Arundathie"></div>
+      <div class="who">Arundathie</div>
       <div class="age">turning 27</div>
       <canvas class="cake" id="cake1"></canvas>
     </div>
@@ -174,7 +174,7 @@
   <h2>A wish from all of us</h2>
   <div class="polas">
     <div class="pola" style="--r:-5deg"><img src="assets/shalomi-2.jpg" alt="Shalomi"><span>Shalomi</span></div>
-    <div class="pola" style="--r:4deg"><img src="assets/arundathi-2.png" alt="Arundathi"><span>Arundathi</span></div>
+    <div class="pola" style="--r:4deg"><img src="assets/arundathi-2.png" alt="Arundathie"><span>Arundathie</span></div>
   </div>
   <p class="lead">We made something special for you both. Press the button and enjoy.</p>
   <button id="wishBtn">B'day Wish</button>
@@ -346,14 +346,14 @@ function track(p){jobs.push(p.catch(()=>{}).then(()=>{done++;fillBar.style.width
 const imgLoad=src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=src});
 
 ['assets/shalomi-1.jpg','assets/shalomi-2.jpg','assets/arundathi-1.png','assets/arundathi-2.png'].forEach(s=>track(imgLoad(s)));
-track(Promise.race([document.fonts.load('700 100px Poppins'),wait(4000)]));
-track(Promise.race([document.fonts.load('40px "Great Vibes"'),wait(4000)]));
+track(Promise.race([document.fonts.load('700 100px Poppins'),wait(1800)]));
+track(Promise.race([document.fonts.load('40px "Great Vibes"'),wait(1800)]));
 track(Promise.race([new Promise(r=>{
-  if(song.readyState>=3)r();
-  else{song.addEventListener('canplaythrough',r,{once:true});song.addEventListener('error',r,{once:true});song.load()}
-}),wait(9000)]));
+  if(song.readyState>=2)r();
+  else{song.addEventListener('canplay',r,{once:true});song.addEventListener('error',r,{once:true});song.load()}
+}),wait(3000)]));
 
-Promise.all([Promise.all(jobs),wait(3200)]).then(start);
+Promise.all([Promise.all(jobs),wait(1600)]).then(start);
 
 function start(){
   CAKES.forEach(makeCake);
